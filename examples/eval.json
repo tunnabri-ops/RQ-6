@@ -1,0 +1,97 @@
+[
+ {
+  "query": "how does overlap help when an answer crosses a chunk boundary",
+  "relevant": [
+   "chunking"
+  ]
+ },
+ {
+  "query": "why does BM25 weight rare terms more than common ones",
+  "relevant": [
+   "bm25"
+  ]
+ },
+ {
+  "query": "combining keyword search with vector similarity for synonyms and identifiers",
+  "relevant": {
+   "bm25": 1,
+   "hybrid": 2
+  }
+ },
+ {
+  "query": "what do recall at k and mean reciprocal rank measure",
+  "relevant": [
+   "evaluation"
+  ]
+ },
+ {
+  "query": "fitting retrieved chunks into a token budget with citations",
+  "relevant": [
+   "context-budget"
+  ]
+ },
+ {
+  "query": "penalising near-duplicate chunks so results cover distinct passages",
+  "relevant": [
+   "reranking"
+  ]
+ },
+ {
+  "query": "stable document ids and idempotent re-ingestion",
+  "relevant": [
+   "ingestion"
+  ]
+ },
+ {
+  "query": "cache key must include the index version",
+  "relevant": [
+   "caching"
+  ]
+ },
+ {
+  "query": "small chunks versus large chunks for context budget",
+  "relevant": {
+   "chunking": 2,
+   "context-budget": 1
+  }
+ },
+ {
+  "query": "graded relevance and nDCG",
+  "relevant": [
+   "evaluation"
+  ]
+ },
+ {
+  "query": "stale chunks answering with old prices or old policy",
+  "relevant": [
+   "ingestion"
+  ]
+ },
+ {
+  "query": "top results are five copies of the same paragraph",
+  "relevant": [
+   "reranking"
+  ]
+ },
+ {
+  "query": "exact names error codes and identifiers",
+  "relevant": {
+   "bm25": 2,
+   "hybrid": 1
+  }
+ },
+ {
+  "query": "synonyms and paraphrases that keyword search misses",
+  "relevant": {
+   "hybrid": 2,
+   "embeddings": 1
+  }
+ },
+ {
+  "query": "model ignores context or cites a passage that does not support the claim",
+  "relevant": {
+   "answer-quality": 2,
+   "context-budget": 1
+  }
+ }
+]

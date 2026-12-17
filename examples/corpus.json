@@ -1,0 +1,52 @@
+[
+ {
+  "id": "chunking",
+  "text": "# Chunking\nSplitting documents into chunks decides what a retriever can ever find. Fixed-size windows are simple but can cut a sentence in half. Sentence-aware chunking keeps complete statements together, which usually reads better when the chunk is quoted back. Overlap repeats a little text between neighbouring chunks so an answer that straddles a boundary still appears whole somewhere.\n\n## Choosing a size\nSmall chunks match precise questions and waste less context budget. Large chunks carry more surrounding explanation but dilute the match score. The right size depends on the documents and the questions, so measure it on a labelled set instead of guessing.",
+  "title": "Chunking strategies"
+ },
+ {
+  "id": "bm25",
+  "text": "# BM25\nBM25 is the classic keyword ranking function behind most search engines. It rewards chunks that mention the query terms, gives rare terms more weight than common ones, and normalises for chunk length so long documents do not win just by being long. BM25 is strong on exact names, error codes, and identifiers that embedding models often blur.\n\n## Tuning\nTwo parameters control saturation and length normalisation. Defaults are sensible for most corpora; change them only when an evaluation set shows a reason.",
+  "title": "BM25 keyword search"
+ },
+ {
+  "id": "hybrid",
+  "text": "# Hybrid retrieval\nHybrid retrieval combines keyword search with vector similarity so exact terms and paraphrases both count. A common recipe normalises each score list and blends them with a weight. Reciprocal rank fusion is another option that only needs the two rankings, not comparable scores.\n\n## Why it helps\nKeyword search misses synonyms. Vector search can miss rare identifiers. Blending the two covers both failure modes, and a labelled evaluation set tells you the blend weight that works for your corpus.",
+  "title": "Hybrid retrieval"
+ },
+ {
+  "id": "evaluation",
+  "text": "# Retrieval evaluation\nA labelled evaluation set pairs real questions with the documents that should answer them. Recall at k asks how many of the relevant documents appear in the top k results. Precision at k asks how much of the top k is relevant. Mean reciprocal rank rewards putting the first relevant result near the top, and nDCG handles graded relevance where some documents are better than others.\n\n## Reading failures\nThe failing queries are the useful part. Each miss points at chunking, vocabulary mismatch, or a document that needs a better title.",
+  "title": "Evaluating retrieval"
+ },
+ {
+  "id": "context-budget",
+  "text": "# Context budgets\nEvery retrieved chunk spends part of the model context window. A context packer adds chunks in rank order until the token budget is full, skipping chunks that do not fit instead of truncating them mid-sentence. Numbered citations let the answer point back at the exact chunk each claim came from.\n\n## Grounding\nCitations make answers auditable. If a claim has no citation, or the cited chunk does not contain it, the answer is not grounded in the corpus.",
+  "title": "Context budgets and citations"
+ },
+ {
+  "id": "reranking",
+  "text": "# Reranking\nA first-stage retriever fetches candidates quickly, then a reranker reorders them with a slower, smarter model. Maximal marginal relevance is a cheaper trick: it penalises candidates that are near-duplicates of chunks already picked, so the final list covers more distinct passages.\n\n## When to diversify\nDiversification helps when overlap makes the top results five copies of the same paragraph. It hurts when the answer genuinely needs several similar chunks, so measure both ways.",
+  "title": "Reranking and diversification"
+ },
+ {
+  "id": "ingestion",
+  "text": "# Ingestion\nAn ingestion pipeline loads documents, cleans boilerplate, splits them into chunks, and writes an index. Stable document ids matter: evaluation sets, citations, and caches all point at them. Re-running ingestion should be idempotent, producing the same chunks from the same input so changes in metrics mean changes in configuration, not noise.\n\n## Freshness\nTrack when each document last changed. Stale chunks answering with old prices or old policy are a data problem, not a ranking problem.",
+  "title": "Ingestion pipelines"
+ },
+ {
+  "id": "caching",
+  "text": "# Caching\nRetrieval results for repeated questions can be cached, keyed by the query and the index version. Any re-index must bump the version or the cache will serve chunks that no longer exist. Cache hit rate and latency belong in the same dashboard as recall, because a fast wrong answer is still wrong.",
+  "title": "Caching retrieval results"
+ },
+ {
+  "id": "embeddings",
+  "title": "Embedding models",
+  "text": "# Embeddings\nEmbedding models turn text into vectors so passages with similar meaning sit close together. They handle synonyms and paraphrases that keyword search misses, but they need a model download or an API key, and their quality varies by language and domain. Chunk text is embedded once at ingestion time; the question is embedded at query time and compared by cosine similarity."
+ },
+ {
+  "id": "answer-quality",
+  "title": "Answer quality beyond retrieval",
+  "text": "# Answer quality\nGood retrieval does not guarantee a good answer. The model can ignore the context, merge claims from different chunks, or cite a passage that does not support the sentence. Checking citations against the retrieved text catches some of this. Latency and cost per answer also belong in the evaluation, next to recall and precision."
+ }
+]
